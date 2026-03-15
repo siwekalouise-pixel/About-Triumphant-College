@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>School Notice Board</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Triumphant College Logo" class="logo">
+    <h1>📚 School Notice Board</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <span id="postLink" style="display: none;"><a href="post.html">Post Notice</a></span>
+      <a href="notices.html">All Notices</a>
+      <a href="about.html">About</a>
+      <a href="login.html">Login</a>
+      <span id="logoutLink" style="display: none;"><a href="#" onclick="logout()">Logout</a></span>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Latest Notices</h2>
+    <div id="notice-list"></div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    function logout() {
+      localStorage.removeItem("loggedIn");
+      window.location.href = "index.html";
+    }
+
+    if (localStorage.getItem("loggedIn") === "true") {
+      document.getElementById("postLink").style.display = "inline";
+      document.getElementById("logoutLink").style.display = "inline";
+    }
+  </script>
+</body>
+</html>
